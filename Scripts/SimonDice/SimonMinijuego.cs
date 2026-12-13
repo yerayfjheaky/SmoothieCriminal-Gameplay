@@ -7,9 +7,9 @@ using UnityEngine.Serialization;
 
 /**
  * Proyecto: Smoothie Criminal
- * Autor: Yeray Fernández Jimenez
+ * Autor: Yeray Fernandez
  * Descripción: El jugador debe repetir la secuencia correcta antes de que termine el tiempo.
- * Última modificación: 10/05/2026 Álvaro Muñoz Adán -> Cambio en la lógica para utilizar spriteRenderers y utilización de sonidos para representar cuando se acierta o se falla
+ * Última modificación: 10/05/2026 (colaborador del proyecto) -> Cambio en la lógica para utilizar spriteRenderers y utilización de sonidos para representar cuando se acierta o se falla
  */
 
 [RequireComponent(typeof(AudioSource))]
@@ -73,13 +73,15 @@ public class SimonMinijuego : MonoBehaviour
         else
         {
             introFinalizada = true;
+            IniciarJuego();
         }
     }
     
     void Update()
     {
-        if (terminado) return;
+        if (!introFinalizada || terminado) return;
         ManejarTiempo();
+        if (terminado) return;
         if (estadoActual == EstadoJuego.EsperandoInput) ManejarEntrada();
     }
     
@@ -161,7 +163,7 @@ public class SimonMinijuego : MonoBehaviour
     void ManejarEntrada()
     {
         KeyCode tecla = DetectarTeclaFlecha();
-        if (tecla == KeyCode.None) return;
+        if (tecla == KeyCode.None || indiceActual >= secuencia.Count) return;
 
         if (tecla == secuencia[indiceActual])
         {
