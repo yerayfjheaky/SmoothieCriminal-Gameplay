@@ -111,12 +111,15 @@ public class PenaltiMinijuego : MonoBehaviour
         switch (estadoActual)
         {
             case EstadoJuego.ElegirDireccion:
+                ManejarTiempo();
+                if (terminado) return;
+                MoverPortero();
                 OscilarFlecha();
                 if (Input.GetKeyDown(KeyCode.Space)) Disparar();
                 break;
 
             case EstadoJuego.Disparando:
-                // Aquí ya no hace falta poner MoverPortero porque está arriba
+                // El temporizador, el portero y la flecha se detienen al disparar.
                 break;
         }
     }
@@ -131,12 +134,6 @@ public class PenaltiMinijuego : MonoBehaviour
         
         panelControles.SetActive(false);
         introFinalizada = true;
-        
-        // Manejar el tiempo (siempre corre mientras no termine)
-        ManejarTiempo();
-
-        // MOVER PORTERO
-        MoverPortero();
     }
 
     void ManejarTiempo()
