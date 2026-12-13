@@ -4,9 +4,9 @@ using TMPro;
 
 /**
  * Proyecto: Smoothie Criminal
- * Autor: Yeray Jimenez Fernández
+ * Autor: Yeray Fernandez
  * Descripción: Minijuego de Basket con sistema de 4 frames y audio avanzado.
- * Última modificación: 12/05/2026 (Álvaro Muñoz Adán) -> Retraso de sonido de victoria y ocultación de texto.
+ * Última modificación: 12/05/2026 (colaborador del proyecto) -> Retraso de sonido de victoria y ocultación de texto.
  */
 
 [RequireComponent(typeof(AudioSource))]
@@ -81,7 +81,7 @@ public class BasketMinijuego : MonoBehaviour
     void IniciarJuego() {
         estadoActual = EstadoJuego.EsperandoSalto;
         terminado = false;
-        tiempoRestante = 7f;
+        tiempoRestante = tiempoLimite;
         balon.gameObject.SetActive(false);
         if (jugadorRenderer != null) jugadorRenderer.sprite = spriteNormal;
         textoInstruccion.text = "PULSA ESPACIO PARA SALTAR Y TIRAR";
@@ -92,7 +92,11 @@ public class BasketMinijuego : MonoBehaviour
         if (!introFinalizada) return;
         if (terminado) return;
         tiempoRestante -= Time.deltaTime;
-        if (tiempoRestante <= 0) Finalizar(false, "TIEMPO AGOTADO");
+        if (tiempoRestante <= 0)
+        {
+            Finalizar(false, "TIEMPO AGOTADO");
+            return;
+        }
 
         if (estadoActual == EstadoJuego.EsperandoSalto && Input.GetKeyDown(KeyCode.Space)) Saltar();
         else if (estadoActual == EstadoJuego.Saltando && Input.GetKeyDown(KeyCode.Space)) Tirar();
@@ -103,7 +107,7 @@ public class BasketMinijuego : MonoBehaviour
         introFinalizada = false;
         panelControles.SetActive(true);
     
-        // Espera real de tiempo (no le afecta el Time.timeScale)
+        // Espera de introducción en tiempo de juego (afectada por Time.timeScale).
         yield return new WaitForSeconds(tiempoEsperaIntro);
     
         panelControles.SetActive(false);

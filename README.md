@@ -11,7 +11,7 @@ as a gameplay programmer using Unity and C#.
 
 ## About me
 
-**Yeray Fernández**
+**Yeray Fernandez**
 
 Junior Software Developer with a Higher Technician
 qualification in Web Application Development (DAW)
@@ -99,7 +99,7 @@ presented in this repository.
 
 Visual assets, animations and contributions from
 other team members belong to their respective authors.
-Original author credits are preserved in the source code.
+Original contributions are acknowledged in the source code; other contributors are referenced without personal names.
 
 ## Important note
 

@@ -4,9 +4,9 @@ using TMPro;
 
 /**
  * Proyecto: Smoothie Criminal
- * Autor: Yeray
+ * Autor: Yeray Fernandez
  * Descripción: Minijuego de penaltis con sonidos, mensajes de consola y cambio de sprites.
- * Última modificación: 10/05/2026 (Álvaro Muñoz Adán) -> Implementado cambio de Sprites en caso de Victoria o Derrota, agregados console.log y sonidos
+ * Última modificación: 10/05/2026 (colaborador del proyecto) -> Implementado cambio de Sprites en caso de Victoria o Derrota, agregados console.log y sonidos
  */
 
 [RequireComponent(typeof(AudioSource))]
@@ -111,12 +111,15 @@ public class PenaltiMinijuego : MonoBehaviour
         switch (estadoActual)
         {
             case EstadoJuego.ElegirDireccion:
+                ManejarTiempo();
+                if (terminado) return;
+                MoverPortero();
                 OscilarFlecha();
                 if (Input.GetKeyDown(KeyCode.Space)) Disparar();
                 break;
 
             case EstadoJuego.Disparando:
-                // Aquí ya no hace falta poner MoverPortero porque está arriba
+                // El temporizador, el portero y la flecha se detienen al disparar.
                 break;
         }
     }
@@ -131,12 +134,6 @@ public class PenaltiMinijuego : MonoBehaviour
         
         panelControles.SetActive(false);
         introFinalizada = true;
-        
-        // Manejar el tiempo (siempre corre mientras no termine)
-        ManejarTiempo();
-
-        // MOVER PORTERO
-        MoverPortero();
     }
 
     void ManejarTiempo()
