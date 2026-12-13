@@ -4,9 +4,9 @@ using TMPro;
 
 /**
  * Proyecto: Smoothie Criminal
- * Autor: Yeray
+ * Autor: Yeray Fernandez
  * Descripción: Minijuego de penaltis con sonidos, mensajes de consola y cambio de sprites.
- * Última modificación: 10/05/2026 (Álvaro Muñoz Adán) -> Implementado cambio de Sprites en caso de Victoria o Derrota, agregados console.log y sonidos
+ * Última modificación: 10/05/2026 (colaborador del proyecto) -> Implementado cambio de Sprites en caso de Victoria o Derrota, agregados console.log y sonidos
  */
 
 [RequireComponent(typeof(AudioSource))]
